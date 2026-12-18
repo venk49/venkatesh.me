@@ -18,6 +18,7 @@ A single-page website that explains three services (website development, AI auto
 | Main customer | Businesses in Chennai |
 | Main action | Message on WhatsApp |
 | Past work | Not shown. No Work or portfolio section. |
+| Search engines | Not indexed for now. See section 12. |
 
 ## 3. Goals
 
@@ -134,17 +135,34 @@ Each card has its own WhatsApp link with the service already named in the messag
 **Quality targets**
 
 - Largest Contentful Paint under 2.5 seconds on mobile
-- Lighthouse score of 90 or more for performance, accessibility, best practices and SEO
+- Lighthouse score of 90 or more for performance, accessibility, best practices and SEO (while indexing is off, the SEO score excludes the "page is blocked from indexing" check, which fails on purpose)
 - Works from 360 px width upward in current Chrome, Safari, Edge and Firefox
 - Readable contrast, full keyboard use and alt text on images
 
 ## 12. Local SEO
 
+### Indexing is off for now
+
+The site must not appear in Google or other search engines until Venkatesh decides otherwise. The site is still public: anyone with the link can open it.
+
+- Every response sends the header `X-Robots-Tag: noindex` (on Cloudflare Pages, set in the `_headers` file).
+- The page also carries `<meta name="robots" content="noindex">` as a backup.
+- `robots.txt` must **not** block crawlers. A blocked crawler never sees the noindex instruction, and the bare URL can still be listed.
+
+**To turn indexing on later:** remove the header and the meta tag, add the sitemap, then set up Google Search Console and submit the sitemap.
+
+### Built now, so it is ready later
+
 - Page title and description naming the three services and Chennai
 - "Chennai" used naturally in the headline, About and FAQ
 - Structured data for the business, its services and Chennai as the service area
-- Open Graph image so the link previews well on WhatsApp
-- Sitemap, robots file and Google Search Console setup
+- Open Graph image so the link previews well on WhatsApp (this does not depend on indexing)
+- `robots.txt` that allows crawling
+
+### On hold until indexing is turned on
+
+- Sitemap
+- Google Search Console setup
 - Google Business Profile linked to the site, if eligible (separate task)
 
 ## 13. Content needed before launch
@@ -171,6 +189,7 @@ Each card has its own WhatsApp link with the service already named in the messag
 - [ ] No placeholder text or unconfirmed claims remain
 - [ ] HTTPS works on venkatesh.me and www.venkatesh.me
 - [ ] Link preview looks right when shared on WhatsApp
+- [ ] Indexing is off: the live site sends `X-Robots-Tag: noindex`, the page has the noindex meta tag, and `robots.txt` does not block crawlers
 
 ## 16. Defaults that can still change
 

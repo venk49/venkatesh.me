@@ -24,7 +24,8 @@ A single-page, English-only services site for venkatesh.me. It targets Chennai s
 - **Every WhatsApp button must fire an analytics event that carries its location** (header, hero, each service card, contact, mobile sticky button).
 - **Mobile first, from 360 px wide.** The mobile WhatsApp button stays reachable while scrolling and must not cover text or other buttons. The sticky header must not hide section headings when anchor links scroll.
 - **Quality targets:** LCP under 2.5 s on mobile, Lighthouse 90 or more in all four categories, keyboard-usable FAQ accordion, alt text on images.
-- **Local SEO:** Chennai appears naturally in the headline, About and FAQ. Include structured data, an Open Graph image, a sitemap and a robots file.
+- **Search indexing is off for now** (PRD section 12). Send `X-Robots-Tag: noindex` on every response via the Cloudflare Pages `_headers` file, and add a noindex meta tag to the page. Do not block crawlers in `robots.txt`, because that hides the noindex instruction. Do not add a sitemap or Search Console verification until Venkatesh turns indexing on. Lighthouse will flag "blocked from indexing". That is expected and not a bug to fix.
+- **Local SEO is still built:** Chennai appears naturally in the headline, About and FAQ, with a page title and description, structured data and an Open Graph image.
 - **No prices on the page.** The FAQ explains that a quote comes before work begins.
 
 ## Content that does not exist yet
