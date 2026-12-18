@@ -4,7 +4,19 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Current state
 
-The repo holds only `PRD.md`. There is no code and no build tooling yet, so there are no build, lint or test commands to record. Update this file once the project is scaffolded. `PRD.md` is the source of truth for scope, content and requirements. Read it before building anything.
+`PRD.md` is the source of truth for scope, content and requirements. Read it before changing anything.
+
+The Astro site is built (version 1 draft). There are no lint or test scripts.
+
+- `npm run dev` starts the dev server
+- `npm run build` writes the static site to `dist/`
+- `npm run preview` serves the built site
+
+Layout: `src/data/site.ts` holds the WhatsApp number, email, hours, analytics ID and all four WhatsApp messages (change contact details only there). `src/layouts/Layout.astro` holds the head, SEO, noindex tag, analytics and the click tracking. `src/pages/index.astro` is the whole page. Content still missing is shown on the page as yellow `PLACEHOLDER` text and in `site.ts`.
+
+## Working rule
+
+After finishing each task, update PROGRESS.md with the date, what changed and what is left.
 
 ## What this is
 

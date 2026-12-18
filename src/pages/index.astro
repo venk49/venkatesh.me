@@ -1,0 +1,419 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site, waLink } from '../data/site';
+
+const services = [
+  {
+    key: 'website',
+    icon: '🌐',
+    title: 'Website development',
+    problem: 'Customers cannot find your business or check it online.',
+    examples: 'Business websites, landing pages and redesigns.',
+  },
+  {
+    key: 'ai',
+    icon: '⚙️',
+    title: 'AI automation',
+    problem: 'Your staff repeat the same tasks every day.',
+    examples: 'Enquiry replies, lead follow-up, reminders and moving data between tools.',
+  },
+  {
+    key: 'app',
+    icon: '📱',
+    title: 'App development',
+    problem: 'Work is tracked on paper or in scattered spreadsheets.',
+    examples: 'Booking, inventory, record-keeping and internal apps.',
+  },
+] as const;
+
+// Draft wording. Items marked todo are PLACEHOLDERS that need Venkatesh's real answers (PRD section 13).
+const steps = [
+  { n: 1, title: 'Talk', text: 'We chat on WhatsApp about your business and what is slowing it down. You get honest advice on what will help.' },
+  { n: 2, title: 'Quote', text: 'You receive a clear written quote and timeline before any work begins.' },
+  { n: 3, title: 'Build', text: 'I build it and show you progress along the way, so there are no surprises.' },
+  { n: 4, title: 'Launch and support', text: 'Your project goes live, and I help you get started and fix problems after launch.' },
+];
+
+const faqs = [
+  {
+    q: 'How much does it cost?',
+    a: 'It depends on what you need. Tell me about your business on WhatsApp and I will send you a quote before any work begins.',
+  },
+  {
+    q: 'How long will it take?',
+    a: null,
+    todo: 'PLACEHOLDER: typical timelines for a website, an automation and an app.',
+  },
+  {
+    q: 'What do I need to provide?',
+    a: 'Your business details, and your logo and photos if you have them. I will tell you exactly what is needed once we talk.',
+  },
+  {
+    q: 'Who owns the website, app or automation?',
+    a: null,
+    todo: 'PLACEHOLDER: ownership of the finished work, accounts and source files.',
+  },
+  {
+    q: 'What happens after launch?',
+    a: null,
+    todo: 'PLACEHOLDER: what support is included, for how long, and what it costs after that.',
+  },
+  {
+    q: 'Can I see examples of your past work?',
+    a: null,
+    todo: 'PLACEHOLDER: your honest answer to this question.',
+  },
+];
+---
+
+<Layout>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="#top">Venkatesh</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-wa head-btn" href={waLink('general')} data-wa="header" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap">
+        <h1>Websites, apps and AI automation for Chennai businesses</h1>
+        <p class="lead">
+          Tell me what is slowing your business down. I will build the website, app or automation to fix it.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-wa" href={waLink('general')} data-wa="hero" target="_blank" rel="noopener">Message me on WhatsApp</a>
+          <a class="btn btn-ghost" href="#services">See services</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="alt">
+      <div class="wrap">
+        <h2>What I can build for you</h2>
+        <div class="cards">
+          {
+            services.map((s) => (
+              <article class="card">
+                <div class="icon" aria-hidden="true">{s.icon}</div>
+                <h3>{s.title}</h3>
+                <p class="problem">{s.problem}</p>
+                <p class="muted">{s.examples}</p>
+                <a class="btn btn-wa" href={waLink(s.key)} data-wa={`service-${s.key}`} target="_blank" rel="noopener">
+                  Ask about this on WhatsApp
+                </a>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="wrap">
+        <h2>How it works</h2>
+        <ol class="steps">
+          {
+            steps.map((s) => (
+              <li>
+                <span class="num" aria-hidden="true">{s.n}</span>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <section id="about" class="alt">
+      <div class="wrap about">
+        <div class="photo" role="img" aria-label="Photo of Venkatesh (to be added)">
+          <span>PLACEHOLDER<br />Photo of Venkatesh</span>
+        </div>
+        <div>
+          <h2>About me</h2>
+          <p class="todo">PLACEHOLDER: 2 to 3 sentence introduction from Venkatesh.</p>
+          <p>
+            I am based in Chennai. When you work with me, you deal directly with the person who builds your
+            project, with no agency in between.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap narrow">
+        <h2>Questions you may have</h2>
+        {
+          faqs.map((f) => (
+            <details>
+              <summary>{f.q}</summary>
+              {f.a ? <p>{f.a}</p> : <p class="todo">{f.todo}</p>}
+            </details>
+          ))
+        }
+      </div>
+    </section>
+
+    <section id="contact" class="alt contact">
+      <div class="wrap narrow">
+        <h2>Let's talk about your business</h2>
+        <p>The quickest way to reach me is WhatsApp. I will reply with questions or a quote.</p>
+        <p><a class="btn btn-wa" href={waLink('general')} data-wa="contact" target="_blank" rel="noopener">Message me on WhatsApp</a></p>
+        <p>Email: <a href={`mailto:${site.email}`}>{site.email}</a></p>
+        <p class="muted">Working hours: <span class="todo-inline">{site.hours}</span></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <p>© {new Date().getFullYear()} Venkatesh. Chennai, India.</p>
+      <details class="privacy">
+        <summary>Privacy notice</summary>
+        <p>
+          This site does not use forms or collect your name or phone number. It uses analytics to count visits and
+          button taps, without identifying you. If you message me on WhatsApp, I use your number and message only
+          to reply to you.
+        </p>
+      </details>
+    </div>
+  </footer>
+
+  <a class="btn btn-wa sticky" href={waLink('general')} data-wa="mobile-sticky" target="_blank" rel="noopener">
+    Chat on WhatsApp
+  </a>
+</Layout>
+
+<style>
+  .skip {
+    position: absolute;
+    left: -999px;
+  }
+  .skip:focus {
+    left: 1rem;
+    top: 1rem;
+    background: #fff;
+    padding: 0.5rem 1rem;
+    z-index: 100;
+  }
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid var(--line);
+    height: var(--header-h);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    height: 100%;
+  }
+  .brand {
+    font-weight: 700;
+    font-size: 1.2rem;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  nav ul {
+    display: none;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 1.5rem;
+  }
+  nav a {
+    text-decoration: none;
+    color: var(--ink);
+    font-weight: 500;
+  }
+  nav a:hover {
+    color: var(--accent);
+  }
+  .head-btn {
+    min-height: 40px;
+    padding: 0.4rem 1.1rem;
+  }
+  @media (min-width: 720px) {
+    nav ul {
+      display: flex;
+    }
+  }
+
+  .hero {
+    padding: 4rem 0 4.5rem;
+    background: linear-gradient(180deg, #f0fdfa 0%, #fff 100%);
+  }
+  .hero h1 {
+    max-width: 18ch;
+  }
+  .lead {
+    font-size: 1.25rem;
+    color: var(--muted);
+    max-width: 38rem;
+  }
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  .cards {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+  }
+  @media (min-width: 860px) {
+    .cards {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+  }
+  .card .btn {
+    margin-top: auto;
+  }
+  .icon {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+  }
+  .problem {
+    font-weight: 600;
+  }
+  .muted {
+    color: var(--muted);
+  }
+
+  .steps {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 0;
+    display: grid;
+    gap: 1.5rem;
+  }
+  @media (min-width: 860px) {
+    .steps {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  .num {
+    display: inline-grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .about {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+  }
+  @media (min-width: 720px) {
+    .about {
+      grid-template-columns: 240px 1fr;
+    }
+  }
+  .photo {
+    aspect-ratio: 1;
+    max-width: 240px;
+    border-radius: 16px;
+    background: #cbd5e1;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    color: #334155;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  .narrow {
+    max-width: 720px;
+  }
+  details {
+    border-bottom: 1px solid var(--line);
+    padding: 0.25rem 0;
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+    padding: 0.85rem 0;
+    min-height: 48px;
+  }
+  details p {
+    color: var(--muted);
+  }
+
+  /* Visible marker for content Venkatesh still has to supply. Must not exist at launch. */
+  .todo,
+  .todo-inline {
+    background: #fef3c7;
+    color: #78350f;
+    border-radius: 6px;
+    padding: 0.1rem 0.4rem;
+  }
+  details p.todo {
+    color: #78350f;
+  }
+
+  .contact p {
+    margin-bottom: 1rem;
+  }
+  footer {
+    padding: 2rem 0;
+    border-top: 1px solid var(--line);
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+  footer details {
+    border: 0;
+  }
+  footer summary {
+    font-weight: 500;
+  }
+
+  /* F3: reachable on mobile, never covers content (page gets bottom padding). */
+  .sticky {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 40;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  }
+  footer {
+    padding-bottom: 6rem;
+  }
+  @media (min-width: 720px) {
+    .sticky {
+      display: none;
+    }
+    footer {
+      padding-bottom: 2rem;
+    }
+  }
+</style>

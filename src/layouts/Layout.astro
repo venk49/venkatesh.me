@@ -1,0 +1,180 @@
+---
+import { site } from '../data/site';
+
+const title = 'Websites, apps and AI automation for Chennai businesses | Venkatesh';
+const description =
+  'Venkatesh builds websites, apps and AI automation for small businesses in Chennai. Message on WhatsApp to get a quote.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'Venkatesh',
+  url: site.url,
+  description,
+  areaServed: { '@type': 'City', name: 'Chennai' },
+  email: site.email,
+  makesOffer: ['Website development', 'AI automation', 'App development'].map((n) => ({
+    '@type': 'Offer',
+    itemOffered: { '@type': 'Service', name: n },
+  })),
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <!-- Indexing is off for now (PRD section 12). Remove this tag and the X-Robots-Tag header in public/_headers to turn it on. -->
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0f766e" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={site.url + '/'} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={site.url + '/'} />
+    <meta property="og:image" content={site.url + '/og.png'} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    {
+      site.analyticsId && (
+        <>
+          <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${site.analyticsId}`} />
+          <script is:inline define:vars={{ id: site.analyticsId }}>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() {
+              dataLayer.push(arguments);
+            }
+            gtag('js', new Date());
+            gtag('config', id);
+          </script>
+        </>
+      )
+    }
+  </head>
+  <body>
+    <slot />
+    <script is:inline>
+      // F6: record every WhatsApp tap with the button's location.
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest('a[data-wa]');
+        if (!a || typeof window.gtag !== 'function') return;
+        window.gtag('event', 'whatsapp_click', { button_location: a.dataset.wa });
+      });
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --accent: #0f766e;
+    --accent-dark: #115e59;
+    --ink: #0f172a;
+    --muted: #475569;
+    --line: #e2e8f0;
+    --soft: #f1f5f9;
+    --wa: #128c4a;
+    --header-h: 64px;
+  }
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-h) + 12px); /* F4: headings stay clear of the sticky header */
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    color: var(--ink);
+    line-height: 1.6;
+    font-size: 1.0625rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  h1,
+  h2,
+  h3 {
+    line-height: 1.2;
+    margin: 0 0 0.5em;
+  }
+  h1 {
+    font-size: clamp(2rem, 6vw, 3.25rem);
+  }
+  h2 {
+    font-size: clamp(1.6rem, 4vw, 2.25rem);
+  }
+  h3 {
+    font-size: 1.25rem;
+  }
+  p {
+    margin: 0 0 1em;
+  }
+  a {
+    color: var(--accent-dark);
+  }
+  :focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 2px;
+  }
+  .wrap {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+  }
+  section {
+    padding: 4rem 0;
+  }
+  section.alt {
+    background: var(--soft);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0.75rem 1.5rem;
+    border-radius: 999px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 2px solid transparent;
+    cursor: pointer;
+  }
+  .btn-wa {
+    background: var(--wa);
+    color: #fff;
+  }
+  .btn-wa:hover {
+    background: #0d7a40;
+  }
+  .btn-ghost {
+    border-color: var(--accent);
+    color: var(--accent-dark);
+    background: transparent;
+  }
+  .btn-ghost:hover {
+    background: #ccfbf1;
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+</style>
