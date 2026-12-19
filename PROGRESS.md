@@ -51,6 +51,6 @@ Work still to do:
 - [ ] Check the link preview by sharing the URL in WhatsApp
 - [ ] Remove every placeholder (PRD section 15)
 - [x] Push the repo to GitHub (done: venk49/venkatesh.me)
-- [ ] Move `src/wrangler.jsonc` to the repo root (from `src/`, its `./dist` path points to `src/dist`)
+- [x] Move `wrangler.jsonc` to the repo root so `./dist` points at the build output
 
 Later, when you want Google to find the site: remove the noindex header and meta tag, add a sitemap, and set up Search Console (PRD section 12).
