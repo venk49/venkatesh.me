@@ -1,6 +1,6 @@
 # PROGRESS
 
-Last updated: 2026-12-18
+Last updated: 2026-12-19
 
 ## Built
 
@@ -50,6 +50,7 @@ Work still to do:
 - [ ] Confirm the live site sends the noindex header
 - [ ] Check the link preview by sharing the URL in WhatsApp
 - [ ] Remove every placeholder (PRD section 15)
-- [ ] Push the repo to GitHub, if you want a remote (needed if Cloudflare Pages deploys from Git)
+- [x] Push the repo to GitHub (done: venk49/venkatesh.me)
+- [ ] Move `src/wrangler.jsonc` to the repo root (from `src/`, its `./dist` path points to `src/dist`)
 
 Later, when you want Google to find the site: remove the noindex header and meta tag, add a sitemap, and set up Search Console (PRD section 12).
