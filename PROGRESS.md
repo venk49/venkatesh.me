@@ -1,6 +1,6 @@
 # PROGRESS
 
-Last updated: 2026-12-19
+Last updated: 2026-12-20
 
 ## Built
 
@@ -12,17 +12,23 @@ Last updated: 2026-12-19
 - SEO groundwork: page title and description, canonical link, structured data for Chennai, Open Graph image (`public/og.png`, 1200x630)
 - Git repo on `main`. `CLAUDE.md` and `PRD.md` record the decisions.
 
+## Content filled (2026-12-20)
+
+- WhatsApp number, email, working hours, About intro, photo (metadata stripped) and all FAQ answers now come from Venkatesh
+- "Chennai" added to the cost answer in the FAQ
+- No placeholders remain on the page
+- Privacy notice mentions analytics only once an analytics ID is set
+
 ## Draft wording that needs your check
 
 - Process steps (Talk, Quote, Build, Launch and support)
-- FAQ answers: "What do I need to provide?" and the cost answer (cost follows PRD section 9)
+- FAQ answer "What do I need to provide?" and the cost answer
 - Privacy notice text
-- Contact email `hello@venkatesh.me` is a guess
 
 ## Not tested
 
 - Nothing has been opened in a browser, so the layout is unchecked on phone, tablet and desktop
-- No WhatsApp link has been tapped. All of them currently point to the fake number `91XXXXXXXXXX`. F1 and F2 are untested on Android, iPhone and desktop.
+- No WhatsApp link has been tapped. F1 and F2 are untested on Android, iPhone and desktop.
 - Analytics events are untested (no ID set yet), so F6 is unverified
 - Mobile floating button (F3), anchor scrolling under the sticky header (F4) and FAQ keyboard use (F5) are unverified
 - No Lighthouse run, so the quality targets (LCP, 90+ scores) are unmeasured
@@ -31,25 +37,20 @@ Last updated: 2026-12-19
 
 ## Left before launch
 
-Content only you can supply (shown as yellow `PLACEHOLDER` text on the page or marked in `src/data/site.ts`):
+Needs you:
 
-- [ ] WhatsApp number
-- [ ] Email address (confirm or replace)
-- [ ] Working hours
-- [ ] Your photo and a 2 to 3 sentence introduction
-- [ ] FAQ answers: timelines, ownership, support after launch, requests to see past work
-- [ ] Google Analytics ID (or choose Microsoft Clarity, which needs different code)
+- [ ] Confirm the hello@venkatesh.me mailbox or alias exists in Zoho
+- [ ] Set up analytics later (Google Analytics ID, or Microsoft Clarity, which needs different code)
 
 Work still to do:
 
-- [ ] Mention "Chennai" in the FAQ (PRD section 12; currently only the headline and About mention it)
 - [ ] Test on real phones, including every WhatsApp link (PRD section 14, step 4)
 - [ ] Run Lighthouse and fix anything below the targets
 - [ ] Create the Cloudflare Pages project, connect venkatesh.me and confirm HTTPS on venkatesh.me and www.venkatesh.me
 - [ ] Set up the thevenkatesh.net redirect to venkatesh.me
 - [ ] Confirm the live site sends the noindex header
 - [ ] Check the link preview by sharing the URL in WhatsApp
-- [ ] Remove every placeholder (PRD section 15)
+- [x] Remove every placeholder (PRD section 15)
 - [x] Push the repo to GitHub (done: venk49/venkatesh.me)
 - [x] Move `wrangler.jsonc` to the repo root so `./dist` points at the build output
 

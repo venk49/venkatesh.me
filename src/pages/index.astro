@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import photo from '../assets/venkatesh.jpg';
 import Layout from '../layouts/Layout.astro';
 import { site, waLink } from '../data/site';
 
@@ -26,7 +28,6 @@ const services = [
   },
 ] as const;
 
-// Draft wording. Items marked todo are PLACEHOLDERS that need Venkatesh's real answers (PRD section 13).
 const steps = [
   { n: 1, title: 'Talk', text: 'We chat on WhatsApp about your business and what is slowing it down. You get honest advice on what will help.' },
   { n: 2, title: 'Quote', text: 'You receive a clear written quote and timeline before any work begins.' },
@@ -36,32 +37,28 @@ const steps = [
 
 const faqs = [
   {
-    q: 'How much does it cost?',
-    a: 'It depends on what you need. Tell me about your business on WhatsApp and I will send you a quote before any work begins.',
+    q: "How much does it cost?",
+    a: "It depends on what your Chennai business needs. Tell me about it on WhatsApp and I will send you a quote before any work begins.",
   },
   {
-    q: 'How long will it take?',
-    a: null,
-    todo: 'PLACEHOLDER: typical timelines for a website, an automation and an app.',
+    q: "How long will it take?",
+    a: "A website usually takes 1 to 2 weeks, an automation 1 to 3 weeks and an app 4 to 8 weeks. Your quote includes the timeline for your project.",
   },
   {
-    q: 'What do I need to provide?',
-    a: 'Your business details, and your logo and photos if you have them. I will tell you exactly what is needed once we talk.',
+    q: "What do I need to provide?",
+    a: "Your business details, and your logo and photos if you have them. I will tell you exactly what is needed once we talk.",
   },
   {
-    q: 'Who owns the website, app or automation?',
-    a: null,
-    todo: 'PLACEHOLDER: ownership of the finished work, accounts and source files.',
+    q: "Who owns the website, app or automation?",
+    a: "You do. After full payment, the finished work, source files and accounts are yours.",
   },
   {
-    q: 'What happens after launch?',
-    a: null,
-    todo: 'PLACEHOLDER: what support is included, for how long, and what it costs after that.',
+    q: "What happens after launch?",
+    a: "I fix bugs free for 30 days after launch. Later changes are quoted separately.",
   },
   {
-    q: 'Can I see examples of your past work?',
-    a: null,
-    todo: 'PLACEHOLDER: your honest answer to this question.',
+    q: "Can I see examples of your past work?",
+    a: "I'm just starting this as a service, so I don't have a client portfolio yet. I can show you apps I've built for my own use, and you get a written quote and see progress as I build.",
   },
 ];
 ---
@@ -138,15 +135,14 @@ const faqs = [
 
     <section id="about" class="alt">
       <div class="wrap about">
-        <div class="photo" role="img" aria-label="Photo of Venkatesh (to be added)">
-          <span>PLACEHOLDER<br />Photo of Venkatesh</span>
-        </div>
+        <Image class="photo" src={photo} width={480} alt="Venkatesh, developer based in Chennai" />
         <div>
           <h2>About me</h2>
-          <p class="todo">PLACEHOLDER: 2 to 3 sentence introduction from Venkatesh.</p>
           <p>
-            I am based in Chennai. When you work with me, you deal directly with the person who builds your
-            project, with no agency in between.
+            Hi, I'm Venkatesh, a solo developer based in Chennai. I build websites, mobile apps and AI automation for
+            small businesses, and I like turning repetitive work into something that runs on its own. I handle
+            everything myself, from design and coding to launch and support, so you always deal directly with the
+            person building your project.
           </p>
         </div>
       </div>
@@ -159,7 +155,7 @@ const faqs = [
           faqs.map((f) => (
             <details>
               <summary>{f.q}</summary>
-              {f.a ? <p>{f.a}</p> : <p class="todo">{f.todo}</p>}
+              <p>{f.a}</p>
             </details>
           ))
         }
@@ -172,7 +168,7 @@ const faqs = [
         <p>The quickest way to reach me is WhatsApp. I will reply with questions or a quote.</p>
         <p><a class="btn btn-wa" href={waLink('general')} data-wa="contact" target="_blank" rel="noopener">Message me on WhatsApp</a></p>
         <p>Email: <a href={`mailto:${site.email}`}>{site.email}</a></p>
-        <p class="muted">Working hours: <span class="todo-inline">{site.hours}</span></p>
+        <p class="muted">Working hours: {site.hours}</p>
       </div>
     </section>
   </main>
@@ -183,9 +179,9 @@ const faqs = [
       <details class="privacy">
         <summary>Privacy notice</summary>
         <p>
-          This site does not use forms or collect your name or phone number. It uses analytics to count visits and
-          button taps, without identifying you. If you message me on WhatsApp, I use your number and message only
-          to reply to you.
+          This site does not use forms or collect your name or phone number.
+          {site.analyticsId && 'It uses analytics to count visits and button taps, without identifying you.'}
+          If you message me on WhatsApp, I use your number and message only to reply to you.
         </p>
       </details>
     </div>
@@ -340,16 +336,10 @@ const faqs = [
     }
   }
   .photo {
-    aspect-ratio: 1;
+    width: 100%;
+    height: auto;
     max-width: 240px;
     border-radius: 16px;
-    background: #cbd5e1;
-    display: grid;
-    place-items: center;
-    text-align: center;
-    color: #334155;
-    font-weight: 600;
-    font-size: 0.9rem;
   }
 
   .narrow {
@@ -367,18 +357,6 @@ const faqs = [
   }
   details p {
     color: var(--muted);
-  }
-
-  /* Visible marker for content Venkatesh still has to supply. Must not exist at launch. */
-  .todo,
-  .todo-inline {
-    background: #fef3c7;
-    color: #78350f;
-    border-radius: 6px;
-    padding: 0.1rem 0.4rem;
-  }
-  details p.todo {
-    color: #78350f;
   }
 
   .contact p {
